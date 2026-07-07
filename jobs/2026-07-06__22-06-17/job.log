@@ -1,0 +1,23 @@
+Skipping image OS validation for hb__e7eaa49e2cb42a4c51782aa1a203d411: docker inspect returned 1
+Collecting main service artifacts
+Failed to download artifact '/app/report.json' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "/home/dev/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/trial/artifact_handler.py", line 330, in _download_artifact
+    await source_env.service_download_file(
+    ...<3 lines>...
+    )
+  File "/home/dev/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker.py", line 1019, in service_download_file
+    await self.download_file(source_path, target_path)
+  File "/home/dev/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker.py", line 1004, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "/home/dev/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker_unix.py", line 186, in download_file
+    await self._env._run_docker_compose_command(
+    ...<2 lines>...
+    )
+  File "/home/dev/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker.py", line 625, in _run_docker_compose_command
+    raise RuntimeError(
+    ...<5 lines>...
+    )
+RuntimeError: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__pf7vkcm__env --project-directory /home/dev/Downloads/log-report/environment -f /tmp/tmp78myt0ku/log-report__PF7VkCm__env-docker-compose-resources.json -f /home/dev/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /tmp/tmpt1t5p60k/docker-compose-mounts.json -f /home/dev/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker-compose-egress-control.yaml -f /tmp/tmpqreszxb2/docker-compose-egress-control-services.json cp main:/app/report.json jobs/2026-07-06__22-06-17/log-report__PF7VkCm/artifacts/app/report.json. Return code: 1. Stdout:  log-report__pf7vkcm__env-main-1 copy log-report__pf7vkcm__env-main-1:/app/report.json to jobs/2026-07-06__22-06-17/log-report__PF7VkCm/artifacts/app/report.json Copying
+Error response from daemon: Could not find the file /app/report.json in container b2bb0888a5673f5dbc175ee61a973c1eaa280f2e83b61e700802e6f90466863b
+. Stderr: None. 
